@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="在 12 个动态场景里练习摄影。移动机位、调整焦距和光圈，拍摄并对比自己的作品。">
+<title>FrameLab · 光影训练场</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <img src="mark.svg" alt="" width="32"><strong>FrameLab</strong><i></i><span class="subtitle">光影训练场</span>
+  <div class="spacer"></div>
+  <button id="help" aria-label="操作指南"><svg data-i="keyboard"></svg><span>操作指南</span></button>
+  <button id="album" aria-label="相册"><svg data-i="gallery"></svg><span>相册</span><b id="count">0</b></button>
+  <i></i><button id="fullscreen" class="square" title="全屏" aria-label="全屏"><svg data-i="expand"></svg></button>
+</header>
+<main>
+ <section class="studio">
+  <div class="toolbar">
+   <div id="picker">
+    <button id="scene" aria-expanded="false"><svg data-i="cube"></svg><span id="sceneName">武馆对决</span><svg data-i="down"></svg></button>
+    <div id="choices" hidden></div>
+   </div>
+   <span class="badge">4DGS</span>
+   <div class="spacer"></div>
+   <div class="hints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span><svg data-i="mouse"></svg>拖动视角</span><span><svg data-i="focus"></svg>点击对焦</span></div>
+   <button id="clean" title="沉浸取景 (H)" aria-label="沉浸取景"><svg data-i="maximize"></svg></button>
+  </div>
+  <div id="mat">
+   <div id="frame">
+    <canvas id="view" aria-label="相机取景器"></canvas>
+    <svg class="overlay" id="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path/></svg>
+    <div class="overlay hud">
+     <div class="tl"><b id="mode">AF-S</b><span id="ratioDisplay">3:2</span></div>
+     <div class="tr"><svg data-i="height"></svg><span id="alt"></span></div>
+     <div id="af"><i></i></div>
+     <div class="bl" id="info"></div>
+     <div class="br"><svg data-i="focus"></svg><span id="dist"></span></div>
+    </div>
+    <div id="loading"><img src="mark.svg" width="32" alt=""><span>正在载入高斯场景…</span></div>
+    <div id="flash"></div>
+   </div>
+  </div>
+  <div id="timeline"><button id="play" class="square" aria-label="播放动作" title="播放动作"><svg data-i="play"></svg></button><input type="range" id="time" min="0" max="4" step=".005" value="1.415" aria-label="动作时间"><output id="clock"></output></div>
+  <div class="deck">
+    <div id="poses" class="group"></div>
+    <button id="shoot" aria-label="拍照" title="拍照 (空格键)" disabled></button>
+    <div class="right"><button id="reset" title="重置机位 (R)"><svg data-i="reset"></svg>重置机位</button><button id="thumb" aria-label="最近拍摄" title="最近拍摄"><svg data-i="image"></svg></button></div>
+  </div>
+  <div class="move"><button data-move="KeyA">左移</button><button data-move="KeyW">前进</button><button data-move="KeyS">后退</button><button data-move="KeyD">右移</button><button data-move="KeyQ">降低</button><button data-move="KeyE">升高</button></div>
+ </section>
+ <aside>
+  <section>
+   <h2><svg data-i="camera"></svg>相机参数<div class="spacer"></div><button id="defaults" title="重置相机参数"><svg data-i="reset"></svg>重置</button></h2>
+   <div class="setting">
+    <label for="mm">焦距 <output id="mmVal"></output></label>
+    <input type="range" id="mm" min="16" max="135" value="35" aria-label="焦距">
+    <div class="group" id="primes"></div>
+   </div>
+   <div class="setting">
+    <label for="f">光圈 <output id="fVal"></output></label>
+    <input type="range" id="f" min="0" max="12" value="4" aria-label="光圈">
+   </div>
+   <div class="setting">
+    <label for="ev">曝光补偿 <output id="evVal"></output></label>
+    <input type="range" id="ev" min="-9" max="9" value="0" aria-label="曝光补偿">
+    <div class="ticks"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span></div>
+   </div>
+   <div class="setting">
+    <div class="line">对焦模式<div class="group" id="focusModes"></div></div>
+    <div id="manual" hidden><label for="focus">对焦距离 <output id="focusVal"></output></label><input type="range" id="focus" min="0" max="1000" aria-label="对焦距离"></div>
+   </div>
+  </section>
+  <section>
+   <h2><svg data-i="crop"></svg>构图辅助</h2>
+   <div class="setting"><label>辅助线</label><div class="group" id="grids"></div></div>
+   <div class="setting"><label>画幅比例</label><div class="group" id="ratios"></div></div>
+   <div class="setting"><label for="roll">机身倾斜 <output id="rollVal"></output></label><input type="range" id="roll" min="-45" max="45" value="0" aria-label="机身倾斜"><div class="ticks"><span>−45°</span><span>0°</span><span>+45°</span></div></div>
+  </section>
+ </aside>
+</main>
+<dialog id="modal"><div class="modalHeader"><h2 id="title"></h2><button id="close" aria-label="关闭"><svg data-i="close"></svg></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
+
